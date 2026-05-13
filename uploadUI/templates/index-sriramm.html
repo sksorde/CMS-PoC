@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Classify a document – DWP Child Maintenance Service</title>
+
+  <!-- GOV.UK Frontend v5.7.1 via jsDelivr CDN -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/govuk-frontend@5.7.1/dist/govuk/govuk-frontend.min.css">
+
+  <!-- GDS Transport webfont -->
+  <style>
+    @font-face {
+      font-family: "GDS Transport";
+      font-style: normal;
+      font-weight: normal;
+      src: url("https://cdn.jsdelivr.net/npm/govuk-frontend@5.7.1/dist/govuk/assets/fonts/light-94a07e06a1-v2.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "GDS Transport";
+      font-style: normal;
+      font-weight: bold;
+      src: url("https://cdn.jsdelivr.net/npm/govuk-frontend@5.7.1/dist/govuk/assets/fonts/bold-b542beb274-v2.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    /* ── Upload drop zone ── */
+    .cms-upload-zone {
+      border: 2px dashed #b1b4b6;
+      border-radius: 0;
+      padding: 30px;
+      text-align: center;
+      transition: border-color 0.15s, background-color 0.15s;
+      cursor: pointer;
+      background: #f8f8f8;
+    }
+    .cms-upload-zone--active {
+      border-color: #1d70b8;
+      background-color: #e8f0fe;
+    }
+    .cms-upload-zone--has-file {
+      border-color: #00703c;
+      background-color: #e6f3ec;
+      border-style: solid;
+    }
+    .cms-upload-zone__icon {
+      display: block;
+      margin: 0 auto 10px;
+      width: 48px;
+      height: 48px;
+      color: #505a5f;
+    }
+    .cms-upload-zone--has-file .cms-upload-zone__icon {
+      color: #00703c;
+    }
+
+    /* ── Results panel ── */
+    .cms-results-panel {
+      border-left: 5px solid #1d70b8;
+      padding: 20px;
+      background: #f3f2f1;
+      margin-top: 30px;
+    }
+    .cms-results-panel--success {
+      border-left-color: #00703c;
+    }
+    .cms-results-panel--error {
+      border-left-color: #d4351c;
+    }
+
+    /* ── Classification badge ── */
+    .cms-category-badge {
+      display: inline-block;
+      font-family: "GDS Transport", arial, sans-serif;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 1.25;
+      padding: 5px 12px;
+      background: #1d70b8;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── Confidence bar ── */
+    .cms-confidence-bar {
+      height: 12px;
+      background: #b1b4b6;
+      margin-top: 10px;
+      position: relative;
+    }
+    .cms-confidence-bar__fill {
+      height: 100%;
+      background: #00703c;
+      transition: width 0.6s ease-out;
+    }
+    .cms-confidence-bar__fill--medium { background: #f47738; }
+    .cms-confidence-bar__fill--low    { background: #d4351c; }
+
+    /* ── File info row ── */
+    .cms-file-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 15px;
+      background: #f3f2f1;
+      border-left: 5px solid #00703c;
+      margin-top: 15px;
+    }
+    .cms-file-info__name {
+      font-family: "GDS Transport", arial, sans-serif;
+      font-weight: bold;
+      flex: 1;
+      word-break: break-all;
+    }
+    .cms-file-info__size {
+      color: #505a5f;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    /* ── Spinner ── */
+    .cms-spinner {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border: 4px solid #b1b4b6;
+      border-top-color: #1d70b8;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #file-upload-hidden { display: none; }
+  </style>
+</head>
+
+<body class="govuk-template__body js-enabled">
+  <script>
+    document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+  </script>
+
+  <!-- Skip link -->
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- ═══════ Header ═══════ -->
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <span class="govuk-header__logotype">
+            <svg aria-hidden="true" focusable="false" class="govuk-header__logotype-crown"
+                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 97" height="30" width="36">
+              <path fill="currentColor" fill-rule="evenodd"
+                    d="M25 30.2c3.5 1.5 7.7-.2 9.1-3.7 1.5-3.6-.2-7.8-3.9-9.2-3.6-1.4-7.6.3-9.1 3.9-1.4 3.5.3 7.5 3.9 9zM9 39.5c3.6 1.5 7.8-.2 9.2-3.7 1.5-3.6-.2-7.8-3.9-9.1-3.6-1.5-7.6.2-9.1 3.8-1.4 3.5.3 7.5 3.8 9zM4.4 57.2c3.5 1.5 7.7-.2 9.1-3.8 1.5-3.6-.2-7.7-3.9-9.1-3.5-1.5-7.6.3-9.1 3.8-1.4 3.5.3 7.6 3.9 9.1zm38.3-21.4c3.5 1.5 7.7-.2 9.1-3.8 1.5-3.6-.2-7.7-3.9-9.1-3.6-1.5-7.6.3-9.1 3.8-1.3 3.6.4 7.7 3.9 9.1zm64.4-5.6c-3.6 1.5-7.8-.2-9.1-3.7-1.5-3.6.2-7.8 3.8-9.2 3.6-1.4 7.7.3 9.2 3.9 1.3 3.5-.4 7.5-3.9 9zm15.9 9.3c-3.6 1.5-7.7-.2-9.1-3.7-1.5-3.6.2-7.8 3.7-9.1 3.6-1.5 7.7.2 9.2 3.8 1.5 3.5-.3 7.5-3.8 9zm4.7 17.7c-3.6 1.5-7.8-.2-9.2-3.8-1.5-3.6.2-7.7 3.9-9.1 3.6-1.5 7.7.3 9.2 3.8 1.3 3.5-.4 7.6-3.9 9.1zM89.3 35.8c-3.6 1.5-7.8-.2-9.2-3.8-1.4-3.6.2-7.7 3.9-9.1 3.6-1.5 7.7.3 9.2 3.8 1.4 3.6-.3 7.7-3.9 9.1zM69.7 17.7l8.9 4.7V9.3l-8.9 2.8c-.2-.3-.5-.6-.9-.9L72.4 0H59.6l3.5 11.2c-.3.3-.6.5-.9.9L53.3 9.3v13.1l8.9-4.7c.3.3.6.7.9.9l-5 15.4v.1c-.2.8-.4 1.6-.4 2.4 0 4.1 3.1 7.5 7 8.1h.2c.3 0 .7.1 1 .1.4 0 .7 0 1-.1h.2c4-.6 7.1-4.1 7.1-8.1 0-.8-.1-1.7-.4-2.4V34l-5.1-15.4c.4-.2.7-.6 1-.9zM66 92.8c16.9 0 32.8 1.1 47.1 3.2 4-16.9 8.9-26.7 14-33.5l-9.6-3.4c1 4.9 1.1 7.2 0 10.2-1.5-1.4-3-4.3-4.2-8.7L108.6 76c2.8-2 5-3.2 7.5-3.3-4.4 9.4-10 11.9-13.6 11.2-4.3-.8-6.3-4.6-5.6-7.9 1-4.7 5.7-5.9 8-.5 4.3-8.7-3-11.4-7.6-8.8 7.1-7.2 7.9-13.5 2.1-21.1-8 6.1-8.1 12.3-4.5 20.8-4.7-5.4-12.1-2.5-9.5 6.2 3.4-5.2 7.9-2 7.2 3.1-.6 4.3-6.4 7.8-13.5 7.2-10.3-.9-10.9-8-11.2-13.8 2.5-.5 7.1 1.8 11 7.3L80.2 60c-4.1 4.4-8 5.3-12.3 5.4 1.4-4.4 8-11.6 8-11.6H55.5s6.4 7.2 7.9 11.6c-4.2-.1-8-1-12.3-5.4l1.4 16.4c3.9-5.5 8.5-7.7 10.9-7.3-.3 5.8-.9 12.8-11.1 13.8-7.2.6-12.9-2.9-13.5-7.2-.7-5 3.8-8.3 7.1-3.1 2.7-8.7-4.6-11.6-9.4-6.2 3.7-8.5 3.6-14.7-4.6-20.8-5.8 7.6-5 13.9 2.2 21.1-4.7-2.6-11.9.1-7.7 8.8 2.3-5.5 7.1-4.2 8.1.5.7 3.3-1.3 7.1-5.7 7.9-3.5.7-9-1.8-13.5-11.2 2.5.1 4.7 1.3 7.5 3.3l-4.7-15.4c-1.2 4.4-2.7 7.2-4.3 8.7-1.1-3-.9-5.3 0-10.2l-9.5 3.4c5 6.9 9.9 16.7 14 33.5 14.8-2.1 30.8-3.2 47.7-3.2z"/>
+            </svg>
+            <span class="govuk-header__logotype-text">GOV.UK</span>
+          </span>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/" class="govuk-header__link govuk-header__service-name">
+          CMS Document Classifier
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════ Phase banner ═══════ -->
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
+        <span class="govuk-phase-banner__text">
+          This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us improve it.
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════ Main content ═══════ -->
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+
+      <a href="#" class="govuk-back-link" onclick="event.preventDefault();">Back</a>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h1 class="govuk-heading-xl">Classify a document</h1>
+          <p class="govuk-body-l">
+            Upload a document and the service will identify its type using AI classification.
+          </p>
+
+          <!-- Accepted categories -->
+          <details class="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">Document types we can identify</span>
+            </summary>
+            <div class="govuk-details__text">
+              <ul class="govuk-list govuk-list--bullet">
+                <li>Passport</li>
+                <li>Driving licence</li>
+                <li>Bank statement</li>
+                <li>Birth certificate</li>
+                <li>Letter</li>
+                <li>Forms</li>
+                <li>Official letter</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Upload form -->
+          <form id="upload-form" enctype="multipart/form-data">
+            <div class="govuk-form-group" id="upload-group">
+              <label class="govuk-label govuk-label--m" for="file-upload-hidden">
+                Upload a file
+              </label>
+              <div id="upload-hint" class="govuk-hint">
+                Accepts PDF, JPEG, PNG or TIFF. Maximum file size 10&nbsp;MB.
+              </div>
+
+              <!-- Drop zone -->
+              <div id="drop-zone" class="cms-upload-zone" role="button" tabindex="0"
+                   aria-describedby="upload-hint"
+                   onclick="document.getElementById('file-upload-hidden').click()">
+                <svg class="cms-upload-zone__icon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                <p class="govuk-body" id="drop-zone-text">
+                  Drag and drop a file here or click to browse
+                </p>
+              </div>
+
+              <input type="file" id="file-upload-hidden" name="file"
+                     accept=".pdf,.jpg,.jpeg,.png,.tiff,.tif">
+            </div>
+
+            <!-- File info (after selection) -->
+            <div id="file-info" class="cms-file-info" style="display:none;" aria-live="polite">
+              <span class="cms-file-info__name" id="file-name"></span>
+              <span class="cms-file-info__size" id="file-size"></span>
+              <a href="#" class="govuk-link" id="file-remove" onclick="removeFile(event)">Remove</a>
+            </div>
+
+            <!-- Error summary -->
+            <div id="error-summary" class="govuk-error-summary" style="display:none;"
+                 aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+              <h2 class="govuk-error-summary__title" id="error-summary-title">
+                There is a problem
+              </h2>
+              <div class="govuk-error-summary__body">
+                <ul class="govuk-list govuk-error-summary__list">
+                  <li><a href="#file-upload-hidden" id="error-message-link"></a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="govuk-button" id="submit-btn"
+                    data-module="govuk-button" disabled>
+              Classify document
+            </button>
+
+            <!-- Loading -->
+            <div id="loading-state" style="display:none;" aria-live="polite">
+              <span class="cms-spinner"></span>
+              <span class="govuk-body govuk-!-font-weight-bold">Analysing document…</span>
+              <p class="govuk-hint govuk-!-margin-top-2">This may take a few moments.</p>
+            </div>
+          </form>
+
+          <!-- Results -->
+          <div id="results-panel" style="display:none;" aria-live="polite"></div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <div class="govuk-grid-column-one-third">
+          <aside class="govuk-!-margin-top-6" role="complementary">
+            <h2 class="govuk-heading-m">Related links</h2>
+            <nav aria-label="Related">
+              <ul class="govuk-list govuk-!-font-size-16">
+                <li><a class="govuk-link" href="#">Caseworker guidance</a></li>
+                <li><a class="govuk-link" href="#">CMS AI&nbsp;Factory documentation</a></li>
+                <li><a class="govuk-link" href="#">Report an issue</a></li>
+              </ul>
+            </nav>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════ Footer ═══════ -->
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Support links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="#">Help</a>
+            </li>
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="#">Cookies</a>
+            </li>
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="#">Accessibility statement</a>
+            </li>
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="#">Terms and conditions</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo"
+               xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor"
+                  d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link"
+               href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+               rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo"
+             href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">
+            &copy; Crown copyright
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GOV.UK Frontend JS -->
+  <script type="module"
+          src="https://cdn.jsdelivr.net/npm/govuk-frontend@5.7.1/dist/govuk/govuk-frontend.min.js"></script>
+  <script type="module">
+    import { initAll } from 'https://cdn.jsdelivr.net/npm/govuk-frontend@5.7.1/dist/govuk/govuk-frontend.min.js';
+    initAll();
+  </script>
+
+  <script>
+    /* ── DOM refs ── */
+    const dropZone     = document.getElementById('drop-zone');
+    const dropZoneText = document.getElementById('drop-zone-text');
+    const fileInput    = document.getElementById('file-upload-hidden');
+    const fileInfo     = document.getElementById('file-info');
+    const fileName     = document.getElementById('file-name');
+    const fileSize     = document.getElementById('file-size');
+    const submitBtn    = document.getElementById('submit-btn');
+    const uploadForm   = document.getElementById('upload-form');
+    const loadingState = document.getElementById('loading-state');
+    const resultsPanel = document.getElementById('results-panel');
+    const errorSummary = document.getElementById('error-summary');
+    const errorLink    = document.getElementById('error-message-link');
+    const uploadGroup  = document.getElementById('upload-group');
+
+    let selectedFile = null;
+
+    /* ── Helpers ── */
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' bytes';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function showError(msg) {
+      errorLink.textContent = msg;
+      errorSummary.style.display = 'block';
+      uploadGroup.classList.add('govuk-form-group--error');
+      errorSummary.focus();
+    }
+
+    function clearError() {
+      errorSummary.style.display = 'none';
+      uploadGroup.classList.remove('govuk-form-group--error');
+    }
+
+    /* ── File selection ── */
+    function setFile(file) {
+      clearError();
+
+      const allowed = ['application/pdf', 'image/jpeg', 'image/png', 'image/tiff'];
+      if (!allowed.includes(file.type)) {
+        showError('The selected file must be a PDF, JPEG, PNG or TIFF');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showError('The selected file must be smaller than 10 MB');
+        return;
+      }
+
+      selectedFile = file;
+      fileName.textContent = file.name;
+      fileSize.textContent = formatBytes(file.size);
+      fileInfo.style.display = 'flex';
+      dropZone.classList.add('cms-upload-zone--has-file');
+      dropZoneText.textContent = 'File selected \u2014 click to change';
+      submitBtn.disabled = false;
+      resultsPanel.style.display = 'none';
+    }
+
+    function removeFile(e) {
+      e.preventDefault();
+      selectedFile = null;
+      fileInput.value = '';
+      fileInfo.style.display = 'none';
+      dropZone.classList.remove('cms-upload-zone--has-file');
+      dropZoneText.textContent = 'Drag and drop a file here or click to browse';
+      submitBtn.disabled = true;
+      resultsPanel.style.display = 'none';
+      clearError();
+    }
+
+    /* ── Drag & drop ── */
+    ['dragenter', 'dragover'].forEach(evt =>
+      dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.add('cms-upload-zone--active'); })
+    );
+    ['dragleave', 'drop'].forEach(evt =>
+      dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.remove('cms-upload-zone--active'); })
+    );
+    dropZone.addEventListener('drop', e => {
+      if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) setFile(fileInput.files[0]);
+    });
+
+    dropZone.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+    });
+
+    /* ── Submit ── */
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedFile) return;
+
+      clearError();
+      submitBtn.disabled = true;
+      submitBtn.style.display = 'none';
+      loadingState.style.display = 'block';
+      resultsPanel.style.display = 'none';
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      try {
+        const response = await fetch('/upload/', { method: 'POST', body: formData });
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(detail || 'Classification failed');
+        }
+        const data = await response.json();
+        renderResults(data);
+      } catch (err) {
+        resultsPanel.innerHTML =
+          '<div class="cms-results-panel cms-results-panel--error">' +
+            '<h2 class="govuk-heading-m">Classification failed</h2>' +
+            '<p class="govuk-body">' + escapeHtml(err.message) + '</p>' +
+            '<p class="govuk-body">Check the file is valid and try again, or contact support if the problem continues.</p>' +
+          '</div>';
+        resultsPanel.style.display = 'block';
+      } finally {
+        loadingState.style.display = 'none';
+        submitBtn.style.display = '';
+        submitBtn.disabled = false;
+      }
+    });
+
+    /* ── Render results ── */
+    function renderResults(data) {
+      let category   = data.category || data.classification || data.label || 'Unknown';
+      let confidence = data.confidence || data.score || null;
+      let scores     = data.scores || data.all_scores || data.probabilities || null;
+
+      let pct = confidence != null ? (confidence * 100).toFixed(1) : null;
+      let barMod = '';
+      if (pct !== null) {
+        if (pct < 50) barMod = 'cms-confidence-bar__fill--low';
+        else if (pct < 75) barMod = 'cms-confidence-bar__fill--medium';
+      }
+
+      let html = '<div class="cms-results-panel cms-results-panel--success">' +
+        '<h2 class="govuk-heading-m govuk-!-margin-bottom-2">Classification result</h2>' +
+        '<div class="govuk-!-margin-bottom-4"><span class="cms-category-badge">' + escapeHtml(category) + '</span></div>';
+
+      if (pct !== null) {
+        html += '<p class="govuk-body govuk-!-margin-bottom-1"><strong>Confidence:</strong> ' + pct + '%</p>' +
+          '<div class="cms-confidence-bar" aria-label="Confidence ' + pct + '%">' +
+            '<div class="cms-confidence-bar__fill ' + barMod + '" style="width:' + pct + '%"></div>' +
+          '</div>';
+      }
+
+      if (scores && typeof scores === 'object') {
+        const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+        html += '<details class="govuk-details govuk-!-margin-top-5">' +
+          '<summary class="govuk-details__summary"><span class="govuk-details__summary-text">View all category scores</span></summary>' +
+          '<div class="govuk-details__text">' +
+            '<table class="govuk-table"><thead class="govuk-table__head"><tr class="govuk-table__row">' +
+              '<th scope="col" class="govuk-table__header">Category</th>' +
+              '<th scope="col" class="govuk-table__header govuk-table__header--numeric">Score</th>' +
+            '</tr></thead><tbody class="govuk-table__body">';
+        for (const [cat, score] of sorted) {
+          html += '<tr class="govuk-table__row">' +
+            '<td class="govuk-table__cell">' + escapeHtml(cat) + '</td>' +
+            '<td class="govuk-table__cell govuk-table__cell--numeric">' + (score * 100).toFixed(1) + '%</td></tr>';
+        }
+        html += '</tbody></table></div></details>';
+      }
+
+      html += '</div>';
+      resultsPanel.innerHTML = html;
+      resultsPanel.style.display = 'block';
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+</html>

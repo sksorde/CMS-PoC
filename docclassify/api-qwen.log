@@ -1,0 +1,119 @@
+nohup: ignoring input
+INFO:     Started server process [4116]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+[Upload] PDF detected: Application_Notice_and_Draft_Order_107135048.1_-4.pdf
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 948 KB -> 821 KB
+[PDF] Page 1 rendered and compressed
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 752 KB -> 645 KB
+[PDF] Page 2 rendered and compressed
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 245 KB -> 402 KB
+[PDF] Page 3 rendered and compressed
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 298 KB -> 494 KB
+[PDF] Page 4 rendered and compressed
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 253 KB -> 408 KB
+[PDF] Page 5 rendered and compressed
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 224 KB -> 362 KB
+[PDF] Page 6 rendered and compressed
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 272 KB -> 456 KB
+[PDF] Page 7 rendered and compressed
+[Compress] 1241x1755 (2.2 MP) -> 1128x1595
+[Compress] 151 KB -> 228 KB
+[PDF] Page 8 rendered and compressed
+[Upload] Pages to process: 8
+
+[Page 1] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Forms",
+  "Confidence": 0.95,
+  "Reasoning": "The document is an official legal form from the High Court of Justice, containing fields for names, dates, and legal details, which is ch
+[Page 1] Category: Forms | Confidence: 0.95
+
+[Page 2] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Forms",
+  "Confidence": 0.95,
+  "Reasoning": "The document appears to be a legal form, likely related to a court application, given the presence of fields for legal representation, wi
+[Page 2] Category: Forms | Confidence: 0.95
+
+[Page 3] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Official Letter",
+  "Confidence": 0.95,
+  "Reasoning": "The document is a legal court order extending an injunction, which is a formal legal document.",
+  "Sentiment": "neutral",
+  "E
+[Page 3] Category: Official Letter | Confidence: 0.95
+
+[Page 4] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Official Letter",
+  "Confidence": 0.95,
+  "Reasoning": "The document appears to be a legal order or court decision, as indicated by the formal language and references to court proceed
+[Page 4] Category: Official Letter | Confidence: 0.95
+
+[Page 5] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Official Letter",
+  "Confidence": 0.95,
+  "Reasoning": "The document appears to be a legal injunction order, which is a type of official letter.",
+  "Sentiment": "neutral",
+  "Extract
+[Page 5] Category: Official Letter | Confidence: 0.95
+
+[Page 6] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Official Letter",
+  "Confidence": 0.95,
+  "Reasoning": "The document contains instructions for the Claimants to affix sealed copies of an Order in various locations and to email copie
+[Page 6] Category: Official Letter | Confidence: 0.95
+
+[Page 7] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Official Letter",
+  "Confidence": 0.95,
+  "Reasoning": "The document appears to be a legal notice or court order, as indicated by the formal language and references to court proceedin
+[Page 7] Category: Official Letter | Confidence: 0.95
+
+[Page 8] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Official Letter",
+  "Confidence": 0.95,
+  "Reasoning": "The document contains legal terms and references to a court order, indicating it is an official legal communication.",
+  "Senti
+[Page 8] Category: Official Letter | Confidence: 0.95
+[Cleanup] Temp file removed, memory freed
+INFO:     127.0.0.1:60168 - "POST /classify-document/?categories=Passport%2CDriving+License%2CBank+Statement%2CBirth+certificate%2CLetter%2CForms%2COfficial+Letter%2CBills+or+Receipts%2CInsurance+Document%2CReceipts%2CEarning+Statement%2CMeeting+Minutes%2COfficial+Letter%2CDemand+Notice%2CChat%2FMessage+Conversation%2CMobile+Phone+Screenshot HTTP/1.1" 200 OK
+[Upload] Image detected: passport.jpg
+[Compress] 45 KB -> 346 KB
+[Upload] Pages to process: 1
+
+[Page 1] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Passport",
+  "Confidence": 0.95,
+  "Reasoning": "The document contains information typical of a passport, such as a photo, name, nationality, and passport number.",
+  "Sentiment": "ne
+[Page 1] Category: Passport | Confidence: 0.95
+[Cleanup] Temp file removed, memory freed
+INFO:     127.0.0.1:49850 - "POST /classify-document/?categories=Passport%2CDriving+License%2CBank+Statement%2CBirth+certificate%2CLetter%2CForms%2COfficial+Letter%2CBills+or+Receipts%2CInsurance+Document%2CReceipts%2CEarning+Statement%2CMeeting+Minutes%2COfficial+Letter%2CDemand+Notice%2CChat%2FMessage+Conversation%2CMobile+Phone+Screenshot HTTP/1.1" 200 OK
+[Upload] Image detected: Bank.jpg
+[Compress] 57 KB -> 205 KB
+[Upload] Pages to process: 1
+
+[Page 1] -- Processing --
+[Classify] Raw response snippet: {
+  "Category": "Bank Statement",
+  "Confidence": 0.95,
+  "Reasoning": "The document contains account details, transactions, and a statement of account, which are typical elements of a bank statement.
+[Page 1] Category: Bank Statement | Confidence: 0.95
+[Cleanup] Temp file removed, memory freed
+INFO:     127.0.0.1:47362 - "POST /classify-document/?categories=Passport%2CDriving+License%2CBank+Statement%2CBirth+certificate%2CLetter%2CForms%2COfficial+Letter%2CBills+or+Receipts%2CInsurance+Document%2CReceipts%2CEarning+Statement%2CMeeting+Minutes%2COfficial+Letter%2CDemand+Notice%2CChat%2FMessage+Conversation%2CMobile+Phone+Screenshot HTTP/1.1" 200 OK

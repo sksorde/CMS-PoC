@@ -1,0 +1,17 @@
+python-multipart
+aiofiles
+pillow
+python-dotenv
+PdfReader
+convert_from_path
+fitz
+FastAPI
+UploadFile
+File
+HTTPException
+CORSMiddleware
+BaseModel
+List
+Image
+uvicorn
+

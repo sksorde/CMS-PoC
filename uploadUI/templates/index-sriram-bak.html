@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Classification</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+</head>
+
+<body class="bg-gray-100 min-h-screen p-8">
+  <div class="w-full mx-auto bg-white rounded-lg shadow-md p-4">
+    <h1 class="text-2xl font-bold mb-6 text-center">Document Classification </h1>
+
+    <!-- File upload -->
+    <div class="flex items-center justify-center w-full mb-6">
+      <label class="flex items-center justify-center  flex-col w-full h-32 border-4 border-dashed upload-container">
+        <div class="flex items-center justify-center w-40 gap-2 py-2 px-4 bg-blue-600 text-white rounded-lg cursor-pointer hover:bg-blue-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"></path>
+          </svg>
+          Upload file(s)
+        </div>
+        <input type="file" class="hidden" id="fileInput" multiple accept="image/*,application/pdf" />
+        <ul id="file-list">
+        </ul>
+      </label>
+    </div>
+
+    <!-- Error Container -->
+    <div id="errorContainer" class="hidden error-message"></div>
+
+    <!-- Preview Section -->
+    <div id="previewContainer" class="hidden mb-6">
+      <h2 class="text-lg font-semibold mb-2">Preview:</h2>
+      <img id="imagePreview" class="preview-image rounded-lg shadow-sm" src="" alt="Preview" />
+    </div>
+    
+    <!-- Results Section -->
+    <div id="resultsContainer" class="hidden p-4">
+      <h2 class="text-lg font-semibold mb-2">Classification Results:</h2>
+      <ul id="classificationList">
+      </ul>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="hidden">
+      <div class="flex justify-center items-center">
+        <div class="loading-spinner h-8 w-8 border-2 rounded-full"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-[60%] h-[60%] relative">
+      <button id="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
+        ✖
+      </button>
+      <div id="modalContent" class="p-4">
+        <p class="text-center text-gray-500">Loading preview...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- <script src="scripts/upload-sriram.js"></script> -->
+  <script src="{{ url_for('static', path='/js/upload-sriram.js?v=2.0') }}"></script>
+</body>
+
+</html>
+

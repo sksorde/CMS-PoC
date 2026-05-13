@@ -1,0 +1,8 @@
+docker stop ollama && docker rm ollama
+docker run -d --name ollama --gpus all -p 11434:11434 -e OLLAMA_KEEP_ALIVE=30s -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_FLASH_ATTENTION=1 -v ollama:/root/.ollama ollama/ollama
+
+
+docker exec ollama ollama pull minicpm-v
+
+
+nohup python3 classify-api-v2-3.py > api.log 2>&1

@@ -1,0 +1,14 @@
+python-multipart
+aiofiles
+pillow
+fitz
+FastAPI
+UploadFile
+File
+HTTPException
+CORSMiddleware
+BaseModel
+List
+Image
+uvicorn
+
